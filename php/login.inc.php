@@ -3,6 +3,8 @@
 	include_once '../includes/db.inc.php';
 	$email = $_POST['email'];
 	$pwd = $_POST['password'];
+	$email = mysqli_real_escape_string($conn, $email);
+	$pwd = mysqli_real_escape_string($conn, $pwd);
 
 	if(isset($_POST['login'])) {
 		$sql = "select email, password from adminlogin where email = '$email' and password = '$pwd';";
